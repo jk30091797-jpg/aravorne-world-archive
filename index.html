@@ -28,6 +28,7 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:26px;font-size
   <nav aria-label="Main navigation">
    <button class="active" data-panel="home">The Archive</button>
    <button data-panel="realms">Realms</button>
+   <button data-panel="places">Settlements</button>
    <button data-panel="faith">The Pantheon</button>
    <button data-panel="history">History</button>
   </nav>
@@ -64,6 +65,17 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:26px;font-size
  </div>
  <div class="notice">These records contain established setting information only. Unconfirmed details are marked as awaiting discovery rather than filled with invented lore.</div>
 </section>
+<section class="panel" id="places">
+ <div class="intro"><h2>Settlements & Places</h2><p>From mountain halls to sea-bound strongholds, these are the named places currently recorded in the archive. Each record separates established facts from details still waiting to be written.</p></div>
+ <div class="toolbar"><input class="search" id="placeSearch" type="search" placeholder="Search settlements..." aria-label="Search settlements"><select class="filter" id="placeType" aria-label="Filter places"><option value="all">All places</option><option value="city">Cities</option><option value="town">Towns</option><option value="fortress">Fortresses</option><option value="island">Islands</option></select></div>
+ <div class="grid kingdom-grid" id="placeEntries">
+  <article class="card kingdom-card" data-place="city"><div class="tag">Dwarven City • Velmyr</div><h3>Carack-Haza</h3><p>A great city of the dwarven mountain realm, known as one of its important centres.</p><details><summary>Open place record</summary><div class="record"><h4>Known description</h4><p>Carack-Haza is a dwarven mountain city within Velmyr. It stands as a named location in the kingdom's record.</p><h4>Realm & people</h4><p>Associated with the dwarven people and the mountain kingdom of Velmyr.</p><h4>Awaiting further detail</h4><p>Its exact location, districts, population, leadership, landmarks, trade and local customs have not yet been established.</p></div></details></article>
+  <article class="card kingdom-card" data-place="town"><div class="tag">Town • Thornvale</div><h3>Trendesta</h3><p>A settlement on the roads of Thornvale and a waypoint in the travels of adventurers.</p><details><summary>Open place record</summary><div class="record"><h4>Known description</h4><p>Trendesta is a known settlement in Thornvale. It has been part of the party's journey through the kingdom.</p><h4>Realm & people</h4><p>Associated with Thornvale, a kingdom known for welcoming those in need.</p><h4>Awaiting further detail</h4><p>Its size, local government, notable businesses, residents, surrounding villages and points of interest have not yet been established.</p></div></details></article>
+  <article class="card kingdom-card" data-place="fortress island"><div class="tag">Island Fortress</div><h3>Draegorn Keep</h3><p>A fortress on an island, known for sending messengers to summon adventurers to a meeting.</p><details><summary>Open place record</summary><div class="record"><h4>Known description</h4><p>Draegorn Keep is a fortress located on an island. Its messengers have called adventurers to attend an important meeting.</p><h4>Role in the wider world</h4><p>The keep is connected to events concerning the threat of the undead in the west.</p><h4>Awaiting further detail</h4><p>The island's name, the keep's commander, garrison, architecture, supply routes and formal political allegiance remain to be confirmed in the public archive.</p></div></details></article>
+  <article class="card kingdom-card" data-place="island"><div class="tag">Island Kingdom</div><h3>Bentathi</h3><p>An island kingdom whose silence has raised concern among those beyond its shores.</p><details><summary>Open place record</summary><div class="record"><h4>Known description</h4><p>Bentathi is an island kingdom. Contact and news from the kingdom have fallen silent.</p><h4>Unanswered questions</h4><p>Scouts sent to investigate have not returned, leaving the outside world without a clear account of what has happened.</p><h4>Awaiting further detail</h4><p>The capital, settlements, rulers, culture, geography and current state of the kingdom remain unknown to the public record.</p></div></details></article>
+ </div>
+ <div class="notice">The archive will grow as new places are named and explored. No extra towns, rulers or landmarks have been invented to fill gaps.</div>
+</section>
 <section class="panel" id="faith"><div class="intro"><h2>The Pantheon</h2><p>The gods are remembered by many names and honoured in countless ways. These are the deities recorded in the archive.</p></div><div class="grid">
  <article class="card"><div class="tag">War • Iron • Honor</div><h3>Tempus</h3><p>Lord of Iron and Honor, patron of steadfast warriors and the Knights of Tempus.</p></article>
  <article class="card"><div class="tag">Moon</div><h3>Elunara</h3><p>The Moonmother.</p></article>
@@ -85,5 +97,8 @@ tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.
 const search=document.getElementById('search'),category=document.getElementById('category');
 function filterCards(){const q=(search?.value||'').toLowerCase(),kind=category?.value||'all';document.querySelectorAll('#entries .card').forEach(card=>{card.hidden=!(card.innerText.toLowerCase().includes(q)&&(kind==='all'||card.dataset.kind===kind));});}
 search?.addEventListener('input',filterCards);category?.addEventListener('change',filterCards);
+const placeSearch=document.getElementById('placeSearch'),placeType=document.getElementById('placeType');
+function filterPlaces(){const q=(placeSearch?.value||'').toLowerCase(),kind=placeType?.value||'all';document.querySelectorAll('#placeEntries .card').forEach(card=>{const types=card.dataset.place.split(' ');card.hidden=!(card.innerText.toLowerCase().includes(q)&&(kind==='all'||types.includes(kind)));});}
+placeSearch?.addEventListener('input',filterPlaces);placeType?.addEventListener('change',filterPlaces);
 </script>
 </body></html>
