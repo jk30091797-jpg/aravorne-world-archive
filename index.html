@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<title>Aravorne | The World Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@400;500;600;700&display=swap');
+:root{--ink:#202720;--muted:#687266;--paper:#eee7d5;--paper2:#f8f3e8;--green:#1d3027;--green2:#294638;--gold:#b18b4d;--line:#d5c9ae;--shadow:0 16px 45px #14201920}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#18251f;color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-size:19px;line-height:1.55}
+header{background:linear-gradient(110deg,#17251fef,#20372beF),radial-gradient(ellipse at 75% 20%,#8c7742 0,transparent 45%);color:#f7efdd;padding:22px max(5vw,22px) 0;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1220px;margin:auto}.brand{font-family:Cinzel,serif;letter-spacing:.12em;font-size:14px;color:#d6bd88}.brand strong{display:block;font-size:23px;letter-spacing:.08em;color:#fff4dc}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}nav button,.action{font:500 14px Cinzel,serif;letter-spacing:.04em;color:#f4ead5;background:transparent;border:1px solid #ffffff35;border-radius:3px;padding:10px 13px;cursor:pointer}nav button:hover,nav button.active{background:#b18b4d;color:#17251f;border-color:#b18b4d}
+.hero{max-width:1220px;margin:55px auto 0;padding:20px 0 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}.eyebrow{color:#d4b77d;text-transform:uppercase;letter-spacing:.22em;font:12px Cinzel,serif}.hero h1{font:600 clamp(42px,6vw,76px)/1.06 Cinzel,serif;margin:13px 0 18px;color:#fff4df}.hero p{max-width:650px;color:#e0d8c7;font-size:22px}.seal{justify-self:center;width:min(270px,65vw);aspect-ratio:1;border:1px solid #b18b4d88;border-radius:50%;display:grid;place-items:center;position:relative;color:#d7bd84}.seal:before,.seal:after{content:"";position:absolute;inset:13px;border:1px solid #b18b4d66;border-radius:50%}.seal:after{inset:28px;border-style:dashed}.seal span{font:600 80px Cinzel,serif}
+main{background:var(--paper);min-height:70vh}.wrap{max-width:1220px;margin:auto;padding:52px 24px 85px}.intro{max-width:760px;margin-bottom:30px}.intro h2,.section-title{font:600 30px Cinzel,serif;color:var(--green);margin:0 0 8px}.intro p{color:#596257;margin:0}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:28px 0}.search{flex:1;min-width:220px;max-width:420px;padding:12px 14px;border:1px solid var(--line);background:var(--paper2);font:18px 'Crimson Pro',serif;color:var(--ink);border-radius:3px}.filter{padding:11px 14px;background:var(--paper2);border:1px solid var(--line);font:15px Cinzel,serif;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--paper2);border:1px solid var(--line);box-shadow:0 5px 18px #342d1b0b;padding:23px;min-height:205px;position:relative}.card:before{content:"";position:absolute;top:0;left:22px;width:42px;border-top:3px solid var(--gold)}.card .tag{font:11px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#987641}.card h3{font:600 22px Cinzel,serif;color:var(--green);margin:9px 0}.card p{margin:0;color:#596257}.card .more{margin-top:15px;color:#8a682f;font:13px Cinzel,serif}
+.panel{display:none}.panel.active{display:block}.feature{background:var(--green);color:#f4ead5;padding:30px;margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.feature h3{font:600 22px Cinzel,serif;color:#e2c58b;margin:0 0 8px}.feature p{margin:0;color:#e2ddcf}.list{padding-left:20px}.list li{margin:8px 0}.notice{border-left:3px solid var(--gold);padding:12px 18px;background:#e4dac3;color:#5d594b;margin:24px 0;font-size:16px}
+footer{background:#17251f;color:#bfb7a4;text-align:center;padding:26px;font-size:15px}footer strong{font:13px Cinzel,serif;letter-spacing:.12em;color:#d6bd88}
+@media(max-width:800px){.hero{grid-template-columns:1fr;margin-top:30px;padding-bottom:48px}.seal{display:none}.grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.wrap{padding:38px 18px 60px}.hero h1{font-size:42px}nav button{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">A CHRONICLE OF THE KNOWN WORLD<strong>ARAVORNE</strong></div>
+  <nav aria-label="Main navigation">
+   <button class="active" data-panel="home">The Archive</button>
+   <button data-panel="realms">Realms</button>
+   <button data-panel="faith">The Pantheon</button>
+   <button data-panel="history">History</button>
+  </nav>
+ </div>
+ <section class="hero">
+  <div><div class="eyebrow">Maps • Kingdoms • Legends</div><h1>The World<br>of Aravorne</h1><p>A living archive of a world shaped by ancient powers, proud kingdoms, forgotten histories and the choices of those who dare to make their mark.</p></div>
+  <div class="seal" aria-hidden="true"><span>A</span></div>
+ </section>
+</header>
+<main><div class="wrap">
+<section class="panel active" id="home">
+ <div class="intro"><h2>Welcome, traveller</h2><p>Beyond the familiar roads lie old forests, mountain halls, desert strongholds and islands whose shores hold secrets. Begin your journey by exploring the realms and powers that shape Aravorne.</p></div>
+ <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search the archive..." aria-label="Search the archive"><select class="filter" id="category" aria-label="Filter entries"><option value="all">All entries</option><option value="realm">Realms</option><option value="place">Places</option><option value="faith">Deities</option></select></div>
+ <div class="grid" id="entries">
+  <article class="card" data-kind="realm"><div class="tag">Kingdom • Woodland</div><h3>Thalowyn Woods</h3><p>An elven realm of deep forests, scholarship and those who study the weaves of the world.</p><div class="more">Explore the realm →</div></article>
+  <article class="card" data-kind="realm"><div class="tag">Kingdom • Mountain</div><h3>Velmyr</h3><p>A dwarven mountain kingdom renowned for its forges, craftsmanship, weapons and ingenious vehicles.</p><div class="more">Explore the realm →</div></article>
+  <article class="card" data-kind="realm"><div class="tag">Kingdom • Desert</div><h3>Eshkara</h3><p>A vast orcish desert kingdom whose clans hold fierce traditions and shifting alliances.</p><div class="more">Explore the realm →</div></article>
+  <article class="card" data-kind="realm"><div class="tag">Kingdom • Heartlands</div><h3>Thornvale</h3><p>A welcoming kingdom known as a refuge for all who need a place to begin again.</p><div class="more">Explore the realm →</div></article>
+  <article class="card" data-kind="place"><div class="tag">Dwarven City</div><h3>Carack-Haza</h3><p>A great city of the mountain folk, carved into stone and shaped by generations of craft.</p><div class="more">Discover the city →</div></article>
+  <article class="card" data-kind="place"><div class="tag">Fortress • Island</div><h3>Draegorn Keep</h3><p>An island fortress whose messengers have called adventurers to answer a summons.</p><div class="more">Discover the fortress →</div></article>
+  <article class="card" data-kind="place"><div class="tag">Island Kingdom</div><h3>Bentathi</h3><p>An island kingdom whose silence has left questions hanging across the sea.</p><div class="more">Discover the island →</div></article>
+  <article class="card" data-kind="place"><div class="tag">Town</div><h3>Trendesta</h3><p>A settlement on the roads of Thornvale, and a waypoint in many a traveller's tale.</p><div class="more">Discover the town →</div></article>
+  <article class="card" data-kind="faith"><div class="tag">Deity • Honor</div><h3>Tempus, Lord of Iron and Honor</h3><p>Revered by warriors and those who bind strength to duty.</p><div class="more">Read the legend →</div></article>
+ </div>
+ <div class="notice">This is the first edition of the archive. More maps, settlements, characters, factions and legends will be added as the world takes shape.</div>
+</section>
+<section class="panel" id="realms"><div class="intro"><h2>The Four Realms</h2><p>Four great powers form the heart of the known world. Their customs, ambitions and alliances shape the lives of those who travel between them.</p></div><div class="grid">
+ <article class="card"><div class="tag">The Elven Realm</div><h3>Thalowyn Woods</h3><p>Ancient woodland, centres of learning and scholars who teach neighbouring kingdoms the mysteries of the world's weaves.</p></article>
+ <article class="card"><div class="tag">The Dwarven Realm</div><h3>Velmyr</h3><p>Mountain strongholds, master forges and renowned exports of weapons, machinery and vehicles.</p></article>
+ <article class="card"><div class="tag">The Orcish Realm</div><h3>Eshkara</h3><p>A desert kingdom of proud clans, martial traditions and rival powers.</p></article>
+ <article class="card"><div class="tag">The Welcoming Realm</div><h3>Thornvale</h3><p>A kingdom that offers shelter and opportunity to all who seek a place within its borders.</p></article>
+ </div></section>
+<section class="panel" id="faith"><div class="intro"><h2>The Pantheon</h2><p>The gods are remembered by many names and honoured in countless ways. These are the deities recorded in the archive.</p></div><div class="grid">
+ <article class="card"><div class="tag">War • Iron • Honor</div><h3>Tempus</h3><p>Lord of Iron and Honor, patron of steadfast warriors and the Knights of Tempus.</p></article>
+ <article class="card"><div class="tag">Moon</div><h3>Elunara</h3><p>The Moonmother.</p></article>
+ <article class="card"><div class="tag">Knowledge • Flame</div><h3>Vaelith</h3><p>The Flame of Knowing.</p></article>
+ <article class="card"><div class="tag">Shadow</div><h3>Tharos</h3><p>The Shadow King.</p></article>
+ <article class="card"><div class="tag">Storm • Sea</div><h3>Eiryne</h3><p>The Lady of Storm and Sea.</p></article>
+ <article class="card"><div class="tag">Dawn</div><h3>Seraphyne</h3><p>The Dawnshard.</p></article>
+ <article class="card"><div class="tag">Forge</div><h3>Morndin</h3><p>The Anvilfather.</p></article>
+ <article class="card"><div class="tag">Dreams</div><h3>Nyxara</h3><p>The Dreamweaver.</p></article>
+ <article class="card"><div class="tag">Nature</div><h3>Kelvarin</h3><p>The Verdant Warden.</p></article>
+ <article class="card"><div class="tag">The Void</div><h3>Zarruth</h3><p>The Hungering Void.</p></article>
+ </div></section>
+<section class="panel" id="history"><div class="intro"><h2>A World at a Turning Point</h2><p>For generations, a tenuous peace has held between the great powers. Yet old dangers stir, and the past has begun to reach for the present.</p></div><div class="feature"><div><h3>The Long Peace</h3><p>For roughly two centuries, the kingdoms have avoided a great war. Trade, scholarship and uneasy diplomacy have kept the balance.</p></div><div><h3>Whispers from the West</h3><p>Stories speak of a necromancer raising the long-dead. Across the realm, concern grows over what such a power might seek to awaken.</p></div></div><div class="notice">The archive records only what is known publicly. Some histories remain incomplete, disputed or lost.</div></section>
+</div></main>
+<footer><strong>ARAVORNE • THE WORLD ARCHIVE</strong><br>A living chronicle, ever unfinished.</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.toggle('active',b===btn));panels.forEach(p=>p.classList.toggle('active',p.id===btn.dataset.panel));window.scrollTo({top:0,behavior:'smooth'});}));
+const search=document.getElementById('search'),category=document.getElementById('category');
+function filterCards(){const q=(search?.value||'').toLowerCase(),kind=category?.value||'all';document.querySelectorAll('#entries .card').forEach(card=>{card.hidden=!(card.innerText.toLowerCase().includes(q)&&(kind==='all'||card.dataset.kind===kind));});}
+search?.addEventListener('input',filterCards);category?.addEventListener('change',filterCards);
+</script>
+</body></html>
