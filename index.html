@@ -26,6 +26,8 @@ main{background:var(--paper);min-height:70vh}.wrap{max-width:1240px;margin:auto;
 footer{background:#17251f;color:#bfb7a4;text-align:center;padding:25px;font-size:14px}footer strong{font:12px Cinzel,serif;letter-spacing:.12em;color:#d6bd88}
 @media(max-width:850px){.hero{grid-template-columns:1fr;margin-top:28px}.seal{display:none}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}.feature{grid-template-columns:1fr}}
 @media(max-width:560px){.grid,.two{grid-template-columns:1fr}.wrap{padding:34px 16px 55px}.hero h1{font-size:42px}nav button{padding:8px;font-size:10px}.brand strong{font-size:20px}.hero{padding-bottom:38px}}
+
+#dm-workshop label{display:block;font:12px Cinzel,serif;color:var(--green);margin-top:10px}#dm-workshop input,#dm-workshop select,#dm-workshop textarea{display:block;width:100%;padding:10px;margin:5px 0 12px;border:1px solid var(--line);background:#fffaf0;color:var(--ink)}.dm-status{padding:10px 13px;background:#e4dac3;border-left:3px solid var(--gold);margin:12px 0;color:#4d594d;font-size:16px}.dm-entry{margin-top:12px}.dm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
 <body>
@@ -33,7 +35,7 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:25px;font-size
  <div class="top">
   <div class="brand">A CHRONICLE OF THE KNOWN WORLD<strong>ARAVORNE</strong></div>
   <nav aria-label="Main navigation">
-   <button class="active" data-panel="home">Archive</button><button data-panel="map">World Map</button><button data-panel="realms">Kingdoms</button><button data-panel="places">Settlements</button><button data-panel="houses">Noble Houses</button><button data-panel="people">People</button><button data-panel="factions">Factions</button><button data-panel="faith">Pantheon</button><button data-panel="history">History</button><button data-panel="scribe">Scribe&#39;s Desk</button>
+   <button class="active" data-panel="home">Archive</button><button data-panel="map">World Map</button><button data-panel="realms">Kingdoms</button><button data-panel="places">Settlements</button><button data-panel="houses">Noble Houses</button><button data-panel="people">People</button><button data-panel="factions">Factions</button><button data-panel="faith">Pantheon</button><button data-panel="history">History</button><button data-panel="scribe">Scribe&#39;s Desk</button><button data-panel="dm-workshop">DM Workshop</button>
   </nav>
  </div>
  <section class="hero">
@@ -174,6 +176,22 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:25px;font-size
  </div>
 </section>
 
+
+<section class="panel" id="dm-workshop">
+ <div class="intro"><div class="kicker">Private campaign management</div><h2>The DM Workshop</h2><p>Your private Aravorne workbench. Sign in to manage records stored securely in your Supabase database.</p></div>
+ <div class="notice"><strong>Privacy:</strong> DM records are protected by database row-level security. Player-facing records are readable publicly. Keep your Supabase secret/service-role key private. Only the publishable key is used on this page.</div>
+ <div class="grid two">
+  <article class="card" id="dm-auth-card"><div class="tag">Account access</div><h3>Sign in to your archive</h3>
+   <form id="dm-auth-form"><label for="dm-email">Email address</label><input id="dm-email" type="email" autocomplete="username" required><label for="dm-password">Password</label><input id="dm-password" type="password" autocomplete="current-password" minlength="8" required><div class="dm-actions"><button class="action" type="submit" style="background:var(--green);border-color:var(--green)">Sign in</button><button class="action" id="dm-signup" type="button" style="color:var(--green);border-color:var(--green)">Create account</button></div></form>
+   <div class="dm-status" id="dm-auth-status" role="status">Connect to your archive by signing in.</div><button class="action" id="dm-signout" type="button" hidden style="color:var(--red);border-color:var(--red)">Sign out</button>
+  </article>
+  <article class="card" id="dm-editor-card"><div class="tag">Archive records</div><h3>Create or edit a record</h3><p>Choose whether a record is private to you or visible in the player archive.</p>
+   <form id="dm-entry-form"><input id="dm-entry-id" type="hidden"><label for="dm-title">Title</label><input id="dm-title" maxlength="120" required><label for="dm-category">Category</label><select id="dm-category"><option>Kingdom</option><option>Settlement</option><option>Person</option><option>Faction</option><option>Deity</option><option>History</option><option>Legend</option><option>Quest</option><option>Item</option><option>Other</option></select><label for="dm-realm">Realm or location</label><input id="dm-realm" maxlength="120"><label for="dm-summary">Short description</label><textarea id="dm-summary" rows="2" maxlength="500"></textarea><label for="dm-content">Full record</label><textarea id="dm-content" rows="7"></textarea><label for="dm-visibility">Visibility</label><select id="dm-visibility"><option value="dm">Private DM record</option><option value="player">Publish in player archive</option></select><div class="dm-actions"><button class="action" type="submit" style="background:var(--green);border-color:var(--green)">Save record</button><button class="action" id="dm-cancel-edit" type="button" style="color:var(--green);border-color:var(--green)">Clear form</button></div></form>
+  </article>
+ </div>
+ <article class="card" style="margin-top:18px"><div class="tag">Your database</div><h3>Saved Aravorne records</h3><div class="toolbar"><input id="dm-filter" type="search" placeholder="Filter your records..."><button class="action" id="dm-refresh" type="button" style="color:var(--green);border-color:var(--green)">Refresh records</button></div><div id="dm-records" aria-live="polite"><p>Sign in to load your records.</p></div></article>
+</section>
+
 <footer><strong>ARAVORNE • THE WORLD ARCHIVE</strong><br>A living chronicle, ever unfinished.<br><span style="font-size:12px">Public edition • Player-facing lore</span></footer>
 <script>
 const tabs=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('.panel')];
@@ -224,4 +242,26 @@ document.getElementById('importFile').addEventListener('change',async event=>{
 renderLocalEntries();
 
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Public browser credentials only. Database access is protected by Supabase RLS.
+const SUPABASE_URL='https://febavbpiupmpgyclqfyj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RTMeE9s0WjhyALlGYpqpkg_hFb1pBKC';
+const archiveClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const authForm=document.getElementById('dm-auth-form'),authStatus=document.getElementById('dm-auth-status'),signOutButton=document.getElementById('dm-signout'),entryForm=document.getElementById('dm-entry-form'),recordsHost=document.getElementById('dm-records');
+let signedInUser=null,cloudRecords=[];
+function dmMessage(message,isError=false){authStatus.textContent=message;authStatus.style.borderLeftColor=isError?'#9b4438':'var(--gold)';}
+function slugFor(value){return value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,140)||'archive-entry';}
+function renderCloudRecords(){const q=(document.getElementById('dm-filter').value||'').toLowerCase();const shown=cloudRecords.filter(x=>(x.title+' '+x.category+' '+x.realm+' '+x.summary+' '+x.content).toLowerCase().includes(q));recordsHost.innerHTML='';if(!shown.length){recordsHost.innerHTML='<p>No matching records. Create your first record above.</p>';return;}shown.forEach(item=>{const card=document.createElement('article');card.className='card dm-entry';const visibility=item.visibility==='player'?'Player-facing':'Private DM';card.innerHTML='<div class="tag">'+safeText(item.category)+' • '+safeText(item.realm||'Unassigned')+' • '+visibility+'</div><h3>'+safeText(item.title)+'</h3><p>'+safeText(item.summary)+'</p><details><summary>Read full record</summary><div class="record" style="white-space:pre-wrap">'+safeText(item.content)+'</div></details><div class="dm-actions"><button class="action dm-edit" type="button" style="color:var(--green);border-color:var(--green)">Edit</button><button class="action dm-delete" type="button" style="color:var(--red);border-color:var(--red)">Delete</button></div>';card.querySelector('.dm-edit').addEventListener('click',()=>{document.getElementById('dm-entry-id').value=item.id;document.getElementById('dm-title').value=item.title;document.getElementById('dm-category').value=item.category;document.getElementById('dm-realm').value=item.realm||'';document.getElementById('dm-summary').value=item.summary||'';document.getElementById('dm-content').value=item.content||'';document.getElementById('dm-visibility').value=item.visibility;entryForm.scrollIntoView({behavior:'smooth',block:'center'});});card.querySelector('.dm-delete').addEventListener('click',async()=>{if(!confirm('Permanently delete “'+item.title+'”?'))return;const {error}=await archiveClient.from('archive_entries').delete().eq('id',item.id);if(error){dmMessage(error.message,true);return;}await loadCloudRecords();});recordsHost.append(card);});}
+async function loadCloudRecords(){if(!signedInUser)return;recordsHost.textContent='Loading your records...';const {data,error}=await archiveClient.from('archive_entries').select('*').order('updated_at',{ascending:false});if(error){recordsHost.textContent='Could not load records: '+error.message;return;}cloudRecords=data||[];renderCloudRecords();}
+async function updateAuthState(){const {data}=await archiveClient.auth.getSession();signedInUser=data.session?.user||null;signOutButton.hidden=!signedInUser;document.getElementById('dm-editor-card').style.opacity=signedInUser?'1':'.55';entryForm.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=!signedInUser);if(signedInUser){dmMessage('Signed in as '+signedInUser.email+'. Your private archive is ready.');await loadCloudRecords();}else{dmMessage('Connect to your archive by signing in.');recordsHost.textContent='Sign in to load your records.';}}
+authForm.addEventListener('submit',async event=>{event.preventDefault();dmMessage('Signing in...');const {error}=await archiveClient.auth.signInWithPassword({email:document.getElementById('dm-email').value.trim(),password:document.getElementById('dm-password').value});if(error){dmMessage(error.message,true);return;}await updateAuthState();});
+document.getElementById('dm-signup').addEventListener('click',async()=>{const email=document.getElementById('dm-email').value.trim(),password=document.getElementById('dm-password').value;if(!email||password.length<8){dmMessage('Enter your email and a password of at least 8 characters first.',true);return;}dmMessage('Creating your account...');const {data,error}=await archiveClient.auth.signUp({email,password});if(error){dmMessage(error.message,true);return;}if(data.session){await updateAuthState();}else{dmMessage('Account request created. Check your email for a confirmation link, then return here to sign in.');}});
+signOutButton.addEventListener('click',async()=>{await archiveClient.auth.signOut();signedInUser=null;cloudRecords=[];entryForm.reset();document.getElementById('dm-entry-id').value='';await updateAuthState();});
+entryForm.addEventListener('submit',async event=>{event.preventDefault();if(!signedInUser)return;const id=document.getElementById('dm-entry-id').value;const title=document.getElementById('dm-title').value.trim();const payload={owner_id:signedInUser.id,title,slug:slugFor(title),category:document.getElementById('dm-category').value,realm:document.getElementById('dm-realm').value.trim(),summary:document.getElementById('dm-summary').value.trim(),content:document.getElementById('dm-content').value.trim(),visibility:document.getElementById('dm-visibility').value};dmMessage('Saving record...');const result=id?await archiveClient.from('archive_entries').update(payload).eq('id',id):await archiveClient.from('archive_entries').insert(payload);if(result.error){dmMessage(result.error.message,true);return;}entryForm.reset();document.getElementById('dm-entry-id').value='';dmMessage('Record saved successfully.');await loadCloudRecords();});
+document.getElementById('dm-cancel-edit').addEventListener('click',()=>{entryForm.reset();document.getElementById('dm-entry-id').value='';});document.getElementById('dm-refresh').addEventListener('click',loadCloudRecords);document.getElementById('dm-filter').addEventListener('input',renderCloudRecords);
+archiveClient.auth.onAuthStateChange(()=>{setTimeout(updateAuthState,0);});updateAuthState();
+</script>
+
 </body></html>
