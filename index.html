@@ -33,7 +33,7 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:25px;font-size
  <div class="top">
   <div class="brand">A CHRONICLE OF THE KNOWN WORLD<strong>ARAVORNE</strong></div>
   <nav aria-label="Main navigation">
-   <button class="active" data-panel="home">Archive</button><button data-panel="map">World Map</button><button data-panel="realms">Kingdoms</button><button data-panel="places">Settlements</button><button data-panel="houses">Noble Houses</button><button data-panel="people">People</button><button data-panel="factions">Factions</button><button data-panel="faith">Pantheon</button><button data-panel="history">History</button>
+   <button class="active" data-panel="home">Archive</button><button data-panel="map">World Map</button><button data-panel="realms">Kingdoms</button><button data-panel="places">Settlements</button><button data-panel="houses">Noble Houses</button><button data-panel="people">People</button><button data-panel="factions">Factions</button><button data-panel="faith">Pantheon</button><button data-panel="history">History</button><button data-panel="scribe">Scribe&#39;s Desk</button>
   </nav>
  </div>
  <section class="hero">
@@ -152,6 +152,28 @@ footer{background:#17251f;color:#bfb7a4;text-align:center;padding:25px;font-size
  <div class="notice">Specific dates, named wars, rulers and historical causes will be added when established in the setting.</div>
 </section>
 </div></main>
+
+<section class="panel" id="scribe">
+ <div class="intro"><div class="kicker">Your writing desk</div><h2>The Scribe's Desk</h2><p>Create and organise additional player-safe entries for your own copy of the archive. Your entries are saved in this browser and can be exported as a backup.</p></div>
+ <div class="notice"><strong>Important:</strong> This is a local drafting tool, not a secure DM vault. Entries stay in this browser until exported, and they are not automatically published to the website or shared with players. Do not store passwords or sensitive campaign secrets here.</div>
+ <div class="grid two">
+  <article class="card"><div class="tag">Create an entry</div><h3>Write a new record</h3>
+   <form id="scribeForm">
+    <label for="entryTitle">Entry title</label><input id="entryTitle" required maxlength="80" placeholder="e.g. The Silver Stag Inn" style="display:block;width:100%;padding:10px;margin:5px 0 12px;border:1px solid var(--line);background:#fffaf0">
+    <label for="entryType">Category</label><select id="entryType" style="display:block;width:100%;padding:10px;margin:5px 0 12px;border:1px solid var(--line);background:#fffaf0"><option>Settlement</option><option>Person</option><option>Faction</option><option>Kingdom</option><option>Deity</option><option>History</option><option>Legend</option><option>Other</option></select>
+    <label for="entryRealm">Realm or location (optional)</label><input id="entryRealm" maxlength="80" placeholder="e.g. Thornvale" style="display:block;width:100%;padding:10px;margin:5px 0 12px;border:1px solid var(--line);background:#fffaf0">
+    <label for="entrySummary">Short description</label><textarea id="entrySummary" required maxlength="300" rows="3" placeholder="A short introduction..." style="display:block;width:100%;padding:10px;margin:5px 0 12px;width:100%;border:1px solid var(--line);background:#fffaf0"></textarea>
+    <label for="entryDetails">Full record</label><textarea id="entryDetails" rows="6" maxlength="5000" placeholder="Write the details of this entry..." style="display:block;width:100%;padding:10px;margin:5px 0 12px;width:100%;border:1px solid var(--line);background:#fffaf0"></textarea>
+    <button class="action" type="submit" style="background:var(--green);border-color:var(--green)">Save entry in this browser</button>
+   </form>
+  </article>
+  <article class="card"><div class="tag">Your additions</div><h3>Local archive entries</h3><p id="scribeCount">No local entries yet.</p>
+   <div class="toolbar"><button class="action" id="exportEntries" type="button" style="background:var(--green);border-color:var(--green)">Export backup</button><button class="action" id="importEntries" type="button" style="color:var(--green);border-color:var(--green)">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+   <div id="localEntries" aria-live="polite"></div>
+  </article>
+ </div>
+</section>
+
 <footer><strong>ARAVORNE • THE WORLD ARCHIVE</strong><br>A living chronicle, ever unfinished.<br><span style="font-size:12px">Public edition • Player-facing lore</span></footer>
 <script>
 const tabs=[...document.querySelectorAll('nav button')],panels=[...document.querySelectorAll('.panel')];
@@ -164,5 +186,42 @@ globalSearch.addEventListener('input',runGlobalSearch);document.addEventListener
 const placeSearch=document.getElementById('placeSearch'),placeType=document.getElementById('placeType');
 function filterPlaces(){const q=(placeSearch.value||'').toLowerCase(),type=placeType.value;document.querySelectorAll('#placeEntries .entry').forEach(card=>{card.hidden=!(card.innerText.toLowerCase().includes(q)&&(type==='all'||card.dataset.type===type));});}
 placeSearch.addEventListener('input',filterPlaces);placeType.addEventListener('change',filterPlaces);
+
+const localKey='aravorne-local-entries-v1';
+function readLocalEntries(){try{const value=JSON.parse(localStorage.getItem(localKey)||'[]');return Array.isArray(value)?value:[];}catch{return [];}}
+function writeLocalEntries(items){localStorage.setItem(localKey,JSON.stringify(items));}
+function safeText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderLocalEntries(){
+ const items=readLocalEntries(),host=document.getElementById('localEntries'),count=document.getElementById('scribeCount');
+ count.textContent=items.length===1?'1 local entry saved in this browser.':items.length+' local entries saved in this browser.';
+ host.innerHTML='';
+ if(!items.length){host.innerHTML='<p style="color:#687266">Your new records will appear here.</p>';return;}
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='card';card.style.marginTop='12px';
+  card.innerHTML='<div class="tag">'+safeText(item.type)+' • '+safeText(item.realm||'Unassigned')+'</div><h3>'+safeText(item.title)+'</h3><p>'+safeText(item.summary)+'</p>'+(item.details?'<details><summary>Read full record</summary><div class="record" style="white-space:pre-wrap">'+safeText(item.details)+'</div></details>':'')+'<div class="toolbar"><button class="action edit-local" type="button" data-id="'+safeText(item.id)+'" style="color:var(--green);border-color:var(--green)">Edit</button><button class="action delete-local" type="button" data-id="'+safeText(item.id)+'" style="color:var(--red);border-color:var(--red)">Delete</button></div>';
+  host.append(card);
+ });
+ host.querySelectorAll('.delete-local').forEach(button=>button.addEventListener('click',()=>{if(confirm('Delete this local entry?')){writeLocalEntries(readLocalEntries().filter(x=>x.id!==button.dataset.id));renderLocalEntries();}}));
+ host.querySelectorAll('.edit-local').forEach(button=>button.addEventListener('click',()=>{const item=readLocalEntries().find(x=>x.id===button.dataset.id);if(!item)return;document.getElementById('entryTitle').value=item.title;document.getElementById('entryType').value=item.type;document.getElementById('entryRealm').value=item.realm||'';document.getElementById('entrySummary').value=item.summary;document.getElementById('entryDetails').value=item.details||'';document.getElementById('scribeForm').dataset.editId=item.id;document.getElementById('entryTitle').focus();}));
+}
+document.getElementById('scribeForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.currentTarget,items=readLocalEntries(),editId=form.dataset.editId;
+ const item={id:editId||('entry-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),title:document.getElementById('entryTitle').value.trim(),type:document.getElementById('entryType').value,realm:document.getElementById('entryRealm').value.trim(),summary:document.getElementById('entrySummary').value.trim(),details:document.getElementById('entryDetails').value.trim()};
+ if(!item.title||!item.summary)return;
+ if(editId){const index=items.findIndex(x=>x.id===editId);if(index>=0)items[index]=item;else items.push(item);}else items.push(item);
+ writeLocalEntries(items);form.reset();delete form.dataset.editId;renderLocalEntries();
+});
+document.getElementById('exportEntries').addEventListener('click',()=>{
+ const data=JSON.stringify({format:'aravorne-local-archive',version:1,entries:readLocalEntries()},null,2);
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='aravorne-archive-backup.json';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('importEntries').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed.entries;if(!Array.isArray(incoming))throw new Error('Invalid archive file');const cleaned=incoming.filter(x=>x&&typeof x.title==='string'&&typeof x.summary==='string').map(x=>({id:String(x.id||('entry-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))),title:x.title.slice(0,80),type:String(x.type||'Other').slice(0,30),realm:String(x.realm||'').slice(0,80),summary:x.summary.slice(0,300),details:String(x.details||'').slice(0,5000)}));if(!confirm('Import '+cleaned.length+' entries? Existing entries with the same ID will be replaced.'))return;const existing=readLocalEntries(),map=new Map(existing.map(x=>[x.id,x]));cleaned.forEach(x=>map.set(x.id,x));writeLocalEntries([...map.values()]);renderLocalEntries();alert('Archive backup imported.');}catch{alert('That file could not be read as an Aravorne archive backup.');}finally{event.target.value='';}
+});
+renderLocalEntries();
+
 </script>
 </body></html>
